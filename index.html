@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🙇‍♂️ 誠意滿分！道歉文產生器 | Apology Generator</title>
+  <meta name="description" content="最專業、幽默、誠懇的道歉文產生器！支援多種語氣、嚴重程度調節、趣味誠意叩頭互動，還能一鍵語音朗讀與匯出精美卡片！">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow spots -->
+  <div class="glow-bg">
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+    <div class="glow-sphere sphere-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="emoji-logo">🙇‍♂️</span>
+        <h1>誠意滿分<span>道歉文產生器</span></h1>
+      </div>
+      <p class="subtitle">惹伴侶生氣？工作出包？朋友約定遲到？用誠意打動對方，一鍵生成完美道歉信！</p>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Control Panel -->
+      <section class="control-panel glass-card">
+        <h2 class="section-title"><span class="number-badge">1</span> 設定道歉參數</h2>
+        
+        <div class="form-group">
+          <label for="receiver-input">👉 道歉對象 (誰惹生氣了？)</label>
+          <input type="text" id="receiver-input" placeholder="例如：親愛的寶貝、林經理、小明..." value="親愛的寶貝">
+        </div>
+
+        <div class="form-group">
+          <label for="sender-input">✍️ 道歉者署名 (您是誰？)</label>
+          <input type="text" id="sender-input" placeholder="例如：您的笨蛋男友、小華、研發部全體同仁..." value="小華">
+        </div>
+
+        <div class="form-group">
+          <label for="reason-select">🚨 犯錯主因</label>
+          <div class="select-wrapper">
+            <select id="reason-select">
+              <option value="custom" selected>✍️ 自訂原因 (請在下方輸入)</option>
+              <option value="anniversary">忘記了重要的紀念日/生日</option>
+              <option value="late">約會遲到，讓對方在冷風中苦等</option>
+              <option value="no-reply">整天已讀不回 / 忘記回訊息</option>
+              <option value="game">打遊戲太入迷，忽略了對方的存在</option>
+              <option value="work-late">工作報告遲交，影響到整個團隊</option>
+              <option value="work-bug">寫了個 Bug 導致線上系統崩潰</option>
+              <option value="broken-item">不小心弄壞或弄丟了對方的東西</option>
+              <option value="secret">大嘴巴不小心把對方的秘密說出去了</option>
+            </select>
+          </div>
+          <textarea id="custom-reason" placeholder="請輸入犯錯的具體原因..." rows="2">忘記回覆你的訊息，讓你擔心和生氣了</textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="compensation-input">🎁 誠意補償承諾 (如何彌補？)</label>
+          <input type="text" id="compensation-input" placeholder="例如：請吃頂級和牛大餐、這週末包辦所有家事..." value="這週末帶你去吃你最想吃的那家頂級燒肉，並且這週的家事我全包">
+        </div>
+
+        <!-- Tone selector -->
+        <div class="form-group">
+          <label>🗣️ 道歉語氣風格</label>
+          <div class="tone-grid">
+            <label class="tone-card active" data-tone="sincere">
+              <input type="radio" name="tone" value="sincere" checked>
+              <div class="tone-icon">🤝</div>
+              <div class="tone-info">
+                <span class="tone-title">真誠懇切</span>
+                <span class="tone-desc">老實認錯，態度誠懇</span>
+              </div>
+            </label>
+            
+            <label class="tone-card" data-tone="humorous">
+              <input type="radio" name="tone" value="humorous">
+              <div class="tone-icon">🤪</div>
+              <div class="tone-info">
+                <span class="tone-title">幽默風趣</span>
+                <span class="tone-desc">自嘲幽默，化解尷尬</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="business">
+              <input type="radio" name="tone" value="business">
+              <div class="tone-icon">👔</div>
+              <div class="tone-info">
+                <span class="tone-title">正式商務</span>
+                <span class="tone-desc">專業官方，重申改進</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="dramatic">
+              <input type="radio" name="tone" value="dramatic">
+              <div class="tone-icon">🎭</div>
+              <div class="tone-info">
+                <span class="tone-title">浮誇加戲</span>
+                <span class="tone-desc">情感勒索，戲劇張力</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="brief">
+              <input type="radio" name="tone" value="brief">
+              <div class="tone-icon">⚡</div>
+              <div class="tone-info">
+                <span class="tone-title">簡短直白</span>
+                <span class="tone-desc">不拖泥帶水，重點到位</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="cute">
+              <input type="radio" name="tone" value="cute">
+              <div class="tone-icon">🥺</div>
+              <div class="tone-info">
+                <span class="tone-title">撒嬌裝萌</span>
+                <span class="tone-desc">軟萌討好，融化對方</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="geek">
+              <input type="radio" name="tone" value="geek">
+              <div class="tone-icon">💻</div>
+              <div class="tone-info">
+                <span class="tone-title">科技宅風</span>
+                <span class="tone-desc">編譯錯誤，重置運行</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="wuxia">
+              <input type="radio" name="tone" value="wuxia">
+              <div class="tone-icon">⚔️</div>
+              <div class="tone-info">
+                <span class="tone-title">武俠古風</span>
+                <span class="tone-desc">負荊請罪，大義凜然</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="poetic">
+              <input type="radio" name="tone" value="poetic">
+              <div class="tone-icon">✍️</div>
+              <div class="tone-info">
+                <span class="tone-title">詩意文青</span>
+                <span class="tone-desc">文藝感傷，紙短情長</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="rap">
+              <input type="radio" name="tone" value="rap">
+              <div class="tone-icon">🎤</div>
+              <div class="tone-info">
+                <span class="tone-title">RAP饒舌</span>
+                <span class="tone-desc">單押雙押，律動致歉</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="greentea">
+              <input type="radio" name="tone" value="greentea">
+              <div class="tone-icon">🍵</div>
+              <div class="tone-info">
+                <span class="tone-title">綠茶心機</span>
+                <span class="tone-desc">委曲求全，滿室茶香</span>
+              </div>
+            </label>
+
+            <label class="tone-card" data-tone="philosophical">
+              <input type="radio" name="tone" value="philosophical">
+              <div class="tone-icon">🧠</div>
+              <div class="tone-info">
+                <span class="tone-title">哲學思辨</span>
+                <span class="tone-desc">理性探討，本質辯證</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Severity Slider -->
+        <div class="form-group">
+          <div class="slider-header">
+            <label for="severity-slider">🔥 犯錯嚴重程度</label>
+            <span id="severity-badge" class="severity-badge-level-1">微不足道 🟢</span>
+          </div>
+          <input type="range" id="severity-slider" min="1" max="4" value="1" step="1">
+          <div class="slider-labels">
+            <span>微不足道</span>
+            <span>有些嚴重</span>
+            <span>代誌大條</span>
+            <span>宇宙災難</span>
+          </div>
+        </div>
+
+        <!-- Kowtow Simulator -->
+        <div class="kowtow-section form-group">
+          <div class="kowtow-header">
+            <label>🙇‍♂️ 叩頭展現誠意 (狂點加乘)</label>
+            <div class="kowtow-counter">誠意加乘: <span id="sincerity-multiplier">1.0</span>x (<span id="kowtow-count">0</span> 次)</div>
+          </div>
+          <button type="button" id="kowtow-btn" class="kowtow-btn">
+            <svg class="kowtow-svg" viewBox="0 0 100 100">
+              <!-- Human bowing SVG animation -->
+              <g class="kowtow-person">
+                <!-- Torso and Leg -->
+                <path d="M20,80 Q35,75 45,55" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <!-- Head and neck (will rotate) -->
+                <g class="kowtow-head-neck">
+                  <path d="M45,55 Q55,45 70,45" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <circle cx="77" cy="40" r="10" fill="currentColor"/>
+                </g>
+                <!-- Ground line -->
+                <line x1="10" y1="85" x2="90" y2="85" stroke="rgba(255,255,255,0.2)" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="btn-text">瘋狂叩頭 (Kowtow!)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Result Panel -->
+      <section class="result-panel glass-card">
+        <div class="result-header">
+          <h2 class="section-title"><span class="number-badge">2</span> 道歉文生成結果</h2>
+          <div class="generator-status" id="gen-status">準備就緒</div>
+        </div>
+
+        <!-- Output display container -->
+        <div class="output-container" id="output-box-container">
+          <div class="decor-dot top-left"></div>
+          <div class="decor-dot top-right"></div>
+          <div class="decor-dot bottom-left"></div>
+          <div class="decor-dot bottom-right"></div>
+          
+          <div class="apology-card-render" id="card-render-area">
+            <div class="card-receiver" id="card-receiver-txt">親愛的寶貝：</div>
+            <div class="card-body" id="card-body-txt">點擊下方「開始生成道歉文」按鈕，誠意道歉信將在此處呈現...</div>
+            <div class="card-footer">
+              <span class="card-sincerity" id="card-sincerity-txt">誠意值: 100%</span>
+              <span class="card-date" id="card-date-txt">2026/06/26</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <button type="button" id="generate-btn" class="generate-btn">
+          <span class="g-icon">✨</span> 開始生成道歉文 <span class="g-icon">✨</span>
+        </button>
+
+        <!-- Utility Buttons -->
+        <div class="action-grid">
+          <button type="button" id="copy-btn" class="action-btn" disabled>
+            <svg class="action-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            <span>一鍵複製</span>
+          </button>
+
+          <button type="button" id="speak-btn" class="action-btn" disabled>
+            <svg class="action-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <span id="speak-text">語音朗讀</span>
+          </button>
+
+          <button type="button" id="download-btn" class="action-btn" disabled>
+            <svg class="action-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+            <span>匯出卡片</span>
+          </button>
+        </div>
+
+        <!-- TTS Controls -->
+        <div class="tts-settings-panel">
+          <div class="tts-toggle" id="tts-settings-toggle">
+            <span>⚙️ 朗讀進階設定</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="tts-sliders" id="tts-sliders-container">
+            <div class="tts-slider-group">
+              <label>語速 (Speed): <span id="tts-rate-val">1.0</span>x</label>
+              <input type="range" id="tts-rate" min="0.5" max="2" value="1" step="0.1">
+            </div>
+            <div class="tts-slider-group">
+              <label>音調 (Pitch): <span id="tts-pitch-val">1.0</span></label>
+              <input type="range" id="tts-pitch" min="0.5" max="1.5" value="1" step="0.1">
+            </div>
+            <div class="tts-slider-group">
+              <label>語音 (Voice)</label>
+              <div class="select-wrapper">
+                <select id="tts-voice-select">
+                  <option value="default">系統預設中文語音</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Credit -->
+    <footer class="app-footer-credit">
+      <p>© 2026 誠意滿分！道歉文產生器 | 用技術彌補過錯，用誠意重獲新生 💖</p>
+    </footer>
+  </div>
+
+  <!-- Hidden canvas for image downloading -->
+  <canvas id="card-canvas" style="display: none;"></canvas>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
